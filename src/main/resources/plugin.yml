@@ -1,0 +1,29 @@
+name: RelicAltar
+version: 3.0.0
+main: de.relicaltar.RelicAltarPlugin
+api-version: '26.2'
+softdepend: [ACI]
+description: ItemLock + Relic Altar + Scythe, connected to ACI
+commands:
+  lock:
+    description: Menu to lock / unlock items
+    usage: /lock [list|reload]
+    aliases: [itemlock, il]
+    permission: relicaltar.admin
+  relic:
+    description: Altar and relic administration
+    usage: /relic [give|list|reset|reload|removealtar]
+    aliases: [altar]
+    permission: relicaltar.admin
+  relics:
+    description: Shows which relics can be forged at the altar
+    usage: /relics
+    aliases: [relicrecipes]
+    permission: relicaltar.use
+permissions:
+  relicaltar.admin:
+    description: Lock items, edit altar recipes and craft limits
+    default: op
+  relicaltar.use:
+    description: View the relic recipes
+    default: true

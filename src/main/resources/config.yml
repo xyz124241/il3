@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------- Item lock
+# true = locked items are also deleted from inventories, ender chests and opened containers.
+remove-from-inventories: false
+# Custom items (ACI, Scythe, Altar) are NEVER locked, even if their base material is locked.
+protect-custom-items: true
+
+# ACI items and relics can NOT be crafted (or seen in the recipe book) in normal crafting tables.
+# They can only be forged on the altar.
+block-aci-crafting: true
+
+# ---------------------------------------------------------------- Altar
+altar:
+  base-block: POLISHED_BLACKSTONE   # real block under the 3D model (breakable with a pickaxe)
+  use-custom-model: true            # needs the resource pack
+  gui-texture: true                 # custom altar GUI texture (needs the resource pack)
+  breakable: true                   # natural AND crafted altars can be mined
+  drop-in-creative: true            # creative players also get the altar item back
+  explosion-proof: true             # explosions / pistons / endermen cannot destroy altars
+  # Only ACI items (+ the vanilla items listed below) may be used as ingredients.
+  aci-only-ingredients: true
+  allowed-vanilla-ingredients: [POTION, SPLASH_POTION, LINGERING_POTION]
+  normal-spin-seconds: 5            # normal relics: spin on the altar, then drop
+  mythic-delay-seconds: 300         # MYTHIC relics: spin for 5 minutes, then drop
+  leak-coordinates: true            # mythic: coordinates are sent to ALL players
+  messages:
+    mythic-started: "&5&l✦ &d&lA new &6&lMYTHIC &d&lis being forged! &7Location: &f{x} {y} {z} &8({world}) &7- ready in &e{minutes} min"
+    mythic-dropped: "&6&l✦ &e&lA new MYTHIC has been crafted! &d{item} &7is waiting at &f{x} {y} {z} &8({world})"
+  # Crafting recipe of the altar itself (normal crafting table)
+  recipe:
+    enabled: true
+    shape: ["ODO", "ONO", "OOO"]
+    ingredients:
+      O: OBSIDIAN
+      D: DIAMOND_BLOCK
+      N: NETHER_STAR
+  # Natural altars in newly generated chunks
+  generation:
+    enabled: true
+    chance-per-chunk: 0.004       # 0.004 = about every 250th new chunk
+    min-distance: 300
+    worlds: [world]
+
+# ---------------------------------------------------------------- Scythe
+sense:
+  use-custom-model: true
+  durability: 500                 # like the mace
+  smash-multiplier: 1.0           # mace fall damage bonus: 1.0 = like the real mace
+  shield-cooldown-ticks: 100
+  smash-knockback: true
+  shockwave-animation: true       # needs the resource pack
+  shockwave-particles: true
+  shockwave-size: 6.0
+
+# Optional: send the resource pack yourself (normally ACI sends it, then leave this false)
+resource-pack:
+  send-on-join: false
+  url: ""
+  sha1: ""
+  prompt: "&7Please load the resource pack!"
